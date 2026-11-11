@@ -24,6 +24,8 @@ public class World {
 		Item bar= new Bar();
 		Item woodLadder = new LadderRung();
 		Item captainsKey = new captainsKey ();
+		Item heart = new Heart();
+		Item dagger = new Dagger();
 		
 		captainsQuarters.addExit(mainDeck, 0);
 		mainDeck.addExit(crowsNest,4);
@@ -42,6 +44,8 @@ public class World {
 		prison.addItem(captainsKey);
 		crowsNest.addItem(bar);
 		gunpowderStorage.addItem(prisonKey);
+		captainsQuarters.addItem(heart);
+		shipFront.addItem(dagger);
 		
 		return mainDeck;
 	}
