@@ -7,5 +7,15 @@ public class Dagger extends Item{
 	}
 	
 	
+	@Override
+	public void use() {
+		if(Game.currentRoom.getName().equals("Captains Quarters")) {
+			Game.print("You stab the heart and win");
+		}
+		else {
+			Game.print("There is nothing to stab");
+		}
+	}
+	
 
 }
