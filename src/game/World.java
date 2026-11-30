@@ -21,7 +21,7 @@ public class World {
 		crowsNest.setLock(true);
 		
 		Item prisonKey= new prisonKey();
-		Item bar= new Bar();
+		Item sword= new Sword();
 		Item woodLadder = new LadderRung();
 		Item captainsKey = new captainsKey ();
 		Item dagger = new Dagger();
@@ -39,9 +39,13 @@ public class World {
 		lowerDeck.addExit(mainDeck, 4);
 		gunpowderStorage.addExit(lowerDeck, 1);
 		
+		NPC sailor= new Sailor();
+		
+		lowerDeck.addNPC(sailor);
+		
 		mainDeck.addItem(woodLadder);
 		prison.addItem(captainsKey);
-		crowsNest.addItem(bar);
+		crowsNest.addItem(sword);
 		gunpowderStorage.addItem(prisonKey);
 		shipFront.addItem(dagger);
 		

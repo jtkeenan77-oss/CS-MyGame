@@ -13,7 +13,7 @@ import javax.swing.SwingUtilities;
 public class Game {
 
     public static Room currentRoom = World.buildWorld();
-    private static ArrayList<Item> inventory = new ArrayList<>();
+    public static ArrayList<Item> inventory = new ArrayList<>();
     public static HashMap<String, String> descriptions = new HashMap<>();
     private static StringBuilder response = new StringBuilder();
 
@@ -105,19 +105,122 @@ public class Game {
             	break;
             	
             case "use":
-            	boolean looped=false;
+            	boolean found=false;
             	command=thing[1];
             	for(Item i: inventory) {
             		if(command.equals(i.getName())) {
-            			looped=true;
+            			found=true;
             			i.use();
             			break;
             		}
             	}
-            	if(looped=true)
+            	if(found==true)
             		break;
             	response.append("You do not have a "+command);
             	break;
+            	
+            case "read":
+            	boolean loooped=false;
+            	if(thing.length<2) {
+            		Game.print("read what? ");
+            	}
+            	else {
+            		for(int i=0; i<inventory.size();i++) {
+            			if(inventory.get(i).getName().equals(thing[1])) {
+            				inventory.get(i).read();
+            				loooped=true;
+            			}
+            		}
+            		if(loooped==false) {
+            			Game.print("There is no "+thing[1]);
+            		}
+            		
+            	}
+            	break;
+            	
+            case "open":
+            	if(thing.length<2)
+            		Game.print("open what? ");
+            	else {
+            		if(currentRoom.getItem(thing[1])!=null) {
+            			currentRoom.getItem(thing[1]).open();
+            		}
+            	}
+            	break;
+            	
+            case "close":
+            	if(thing.length<2)
+            		Game.print("close what? ");
+            	else {
+            		if(currentRoom.getItem(thing[1])!=null) {
+            			currentRoom.getItem(thing[1]).close();
+            		}
+            	}
+            	break;
+            	
+            case "talk":
+            	if(thing.length<2)
+            		Game.print("talk to who? ");
+            	else if(thing.length==2) {
+            		Game.print("Talk to what?");
+            	}
+            	else if(currentRoom.getNPC()==null) {
+            		Game.print("There are no people here");
+            	}
+            	else {
+            		if(currentRoom.getNPC()!=null) {
+            			if(currentRoom.getNPC().getName().equals(thing[2])) {
+            				currentRoom.getNPC().talk();
+            			}
+            			else {
+            				Game.print("There is nobody here named that");
+            			}
+            		}
+            	}
+            	break;
+            
+            case "give":
+            	if(thing.length==1) {
+            		Game.print("Give what to who?");
+            	}
+            	else if(thing.length==2) {
+            		Game.print("Who are you giving to?");
+            	}
+            	else if(thing.length==3) {
+            		Game.print("Give to Who?");
+            	}
+            	else if(thing.length>=4) {
+            		boolean given=false;
+            		Iterator iter=inventory.iterator();
+            		String name=thing[3];
+            		String Iname=thing[1];
+            		if(inventory.size()==0) {
+            			Game.print("You do not have any items");
+            			break;
+            		}
+            		if(currentRoom.getNPC()==null) {
+            			Game.print("There are no people in this room");
+            			break;
+            		}
+            		else if (!currentRoom.getNPC().getName().equals(name)){
+            			Game.print("That person is not in this room");
+            			break;
+            		}
+            		while(iter.hasNext()) {
+            			Item i = (Item) iter.next();
+            			if(i.getName().equals(Iname)) {
+            				currentRoom.getNPC().give(i);
+            				given=true;
+            				break;
+            			}
+            		}
+            		if(given==true) {
+            			break;
+            		}
+            		Game.print("You do not have any Items like that");
+            	}
+            	break;
+            
 
             case "exit":
                 response.append("Farewell");
@@ -133,13 +236,13 @@ public class Game {
     public static String move(String s) {
         if (s.equals("east") && currentRoom.getExit(0) != null) {
         	if(currentRoom.getExit(0).isLocked()) {
-        		return "The door is stuck shut";
+        		return "That door is locked";
         	}
             currentRoom = currentRoom.getExit(0);
             return "You go east.";
         } else if (s.equals("west") && currentRoom.getExit(1) != null) {
         	if(currentRoom.getExit(1).isLocked()) {
-        		return "That door is locked";
+        		return "A Sailor is blocking the door";
         	}
             currentRoom = currentRoom.getExit(1);
             return "You go west.";
