@@ -21,6 +21,7 @@ public class Room implements Serializable{
 	public void addNPC(NPC n) {
 		npc=n;
 	}
+
 	
 	public boolean isLocked() {
 		return locked;

@@ -16,6 +16,7 @@ public class Game {
     public static ArrayList<Item> inventory = new ArrayList<>();
     public static HashMap<String, String> descriptions = new HashMap<>();
     private static StringBuilder response = new StringBuilder();
+    public static boolean winCondition = false;
 
     private static TextAdventureGUI gui;
     
@@ -230,19 +231,21 @@ public class Game {
                 response.append("Error: Unknown command.");
         }
 
+        
+
         return response.toString();
     }
 
     public static String move(String s) {
         if (s.equals("east") && currentRoom.getExit(0) != null) {
         	if(currentRoom.getExit(0).isLocked()) {
-        		return "That door is locked";
+        		return "The sailor is blocking the door";
         	}
             currentRoom = currentRoom.getExit(0);
             return "You go east.";
         } else if (s.equals("west") && currentRoom.getExit(1) != null) {
         	if(currentRoom.getExit(1).isLocked()) {
-        		return "A Sailor is blocking the door";
+        		return "That door is locked";
         	}
             currentRoom = currentRoom.getExit(1);
             return "You go west.";
@@ -328,10 +331,14 @@ public class Game {
                 e -> {
                     String command = e.getActionCommand();
                     String response = processCommand(command);
-
-                    gui.appendResponse("> " + command);
-                    gui.appendResponse(response);
-                    gui.setRoomDescription(getRoomDescription());
+                    if(!winCondition) {
+                    	gui.appendResponse("> " + command);
+                    	gui.appendResponse(response);
+                    	gui.setRoomDescription(getRoomDescription());
+                    }
+                    	if(winCondition) {
+                    		gui.appendResponse("You win");
+                    	}
 
                     if (command.equalsIgnoreCase("exit")) {
                         gui.dispose();

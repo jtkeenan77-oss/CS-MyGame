@@ -22,7 +22,8 @@ public class World {
 		
 		Item prisonKey= new prisonKey();
 		Item sword= new Sword();
-		Item woodLadder = new LadderRung();
+		Item hammer = new Hammer();
+		Item nails = new Nails();
 		Item captainsKey = new captainsKey ();
 		Item dagger = new Dagger();
 		
@@ -43,7 +44,8 @@ public class World {
 		
 		lowerDeck.addNPC(sailor);
 		
-		mainDeck.addItem(woodLadder);
+		lowerDeck.addItem(nails);
+		mainDeck.addItem(hammer);
 		prison.addItem(captainsKey);
 		crowsNest.addItem(sword);
 		gunpowderStorage.addItem(prisonKey);
