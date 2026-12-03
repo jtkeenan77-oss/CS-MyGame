@@ -32,5 +32,18 @@ public class Hammer extends Item{
 		Game.print("You see no way to use the hammer here");
 		return;
 	}
+	
+	@Override
+	public void updateRoomDescription() {
+		String name=Game.currentRoom.getName();
+		String desc=
+				"\nA long deck made of old rotting wood,\n"
+				+ "It would be extremely easy to get a splinter here. There are cannons leaning\n"
+				+ "over the side of the ship and the air is fresh from the sea breeze.\n"
+				+ "\n"
+				+ "You can go up to the Crow's Nest, east to the Ships front, Down to\n"
+				+ "the lower deck, or west to the captains Quarter's ";
+		Game.updateDescription(name, desc);
+	}
 
 }

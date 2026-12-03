@@ -19,4 +19,16 @@ public class prisonKey extends Item {
 			} else
 				Game.print("You don't see any way to use the key…");
 		}
+		
+		
+		@Override
+		public void updateRoomDescription() {
+			String name=Game.currentRoom.getName();
+			String desc="\nCareful not to light a match, there are several highly explosive barrels around filled with\n"
+					+ "gunpowder. Some powder has leaked onto the floor from the cracks in the barrels, and rot has caused\n"
+					+ "some of their structures to go weak.\n"
+					+ "\n"
+					+ "you can go west back to the Lower Deck";
+			Game.updateDescription(name, desc);
+		}
 }

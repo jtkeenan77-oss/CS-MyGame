@@ -72,7 +72,7 @@ public class Room implements Serializable{
 	}
 	
 	public String toString() {
-		return name+":\n\t"+Game.descriptions.get(name);
+		return name+":\n"+Game.descriptions.get(name);
 	}
 
 }

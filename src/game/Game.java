@@ -17,8 +17,13 @@ public class Game {
     public static HashMap<String, String> descriptions = new HashMap<>();
     private static StringBuilder response = new StringBuilder();
     public static boolean winCondition = false;
+    public static String status="smelly";
 
     private static TextAdventureGUI gui;
+    
+    public static void updateDescription(String r,String d) {
+    	descriptions.put(r,d);
+    }
     
     public static void saveGame() {
 
@@ -29,6 +34,8 @@ public class Game {
     			FileOutputStream(saveFile));
     	outStream.writeObject(currentRoom);
     	outStream.writeObject(inventory);
+    	outStream.writeObject(descriptions);
+    	outStream.writeObject(status);
     	outStream.close();
     	} catch(Exception e) {
     		e.printStackTrace();
@@ -43,6 +50,8 @@ public class Game {
     	ObjectInputStream inStream = new ObjectInputStream(new FileInputStream(saveFile));
     	currentRoom=(Room) inStream.readObject();
     	inventory=(ArrayList<Item>) inStream.readObject();
+    	descriptions=(HashMap<String,String>)inStream.readObject();
+    	status=(String) inStream.readObject();
     	inStream.close();
     	} catch(Exception e) {
     		e.printStackTrace();
@@ -284,9 +293,14 @@ public class Game {
         if (item.isHeavy()) {
             return "You can't lift the: " + name;
         }
+        if(item.getName().equals("dagger")) {
+        	status="cursed";
+        	Game.print("You feel strange as you pick up the dagger.");
+        }
 
         inventory.add(item);
         currentRoom.removeItem(name);
+        item.updateRoomDescription();
         return "You take the " + item + " with you.";
     }
 

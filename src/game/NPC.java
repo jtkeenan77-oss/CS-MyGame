@@ -1,7 +1,6 @@
 package game;
 
 import java.io.Serializable;
-import java.util.Scanner;
 
 import javax.swing.JOptionPane;
 

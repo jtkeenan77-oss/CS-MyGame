@@ -26,6 +26,7 @@ public class World {
 		Item nails = new Nails();
 		Item captainsKey = new captainsKey ();
 		Item dagger = new Dagger();
+		Item cannon = new Cannon();
 		
 		captainsQuarters.addExit(mainDeck, 0);
 		mainDeck.addExit(crowsNest,4);
@@ -44,6 +45,7 @@ public class World {
 		
 		lowerDeck.addNPC(sailor);
 		
+		mainDeck.addItem(cannon);
 		lowerDeck.addItem(nails);
 		mainDeck.addItem(hammer);
 		prison.addItem(captainsKey);

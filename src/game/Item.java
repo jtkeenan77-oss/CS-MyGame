@@ -40,6 +40,10 @@ public class Item implements Serializable {
 		Game.print("You cannot use this Item");
 	}
 	
+	public void updateRoomDescription() {
+		return;
+	}
+	
 	public String toString() {
 		return name;
 	}
